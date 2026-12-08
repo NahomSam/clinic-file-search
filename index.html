@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic File Search</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f5; color: #1c2420; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .sub { color: #52615a; margin-top: 0; }
+  section { background: #fff; border: 1px solid #dde3df; border-radius: 12px; padding: 16px; margin: 16px 0; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #b9c4be; border-radius: 8px; font: inherit; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 11px 16px; margin-top: 14px; cursor: pointer; background: #176b4d; color: #fff; }
+  button.secondary { background: #e6ece9; color: #1c2420; }
+  button.danger { background: #f3e2e0; color: #8c2f26; padding: 6px 10px; margin-top: 8px; }
+  .record { border-top: 1px solid #e3e8e5; padding: 12px 0; }
+  .record:first-child { border-top: 0; }
+  .loc { color: #176b4d; font-weight: 700; }
+  .muted { color: #66756d; font-size: .9rem; white-space: pre-wrap; }
+  #status { min-height: 1.2em; color: #52615a; }
+  img { max-width: 100%; border-radius: 8px; margin-top: 10px; display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Clinic File Search</h1>
+  <p class="sub">Index paper files on this device. Nothing is uploaded. Prototype: use sample forms only, not real patient records.</p>
+
+  <section>
+    <h2>Add a file</h2>
+    <label for="photo">Photo of file cover (optional)</label>
+    <input id="photo" type="file" accept="image/*" capture="environment">
+    <img id="preview" alt="Selected file cover">
+    <button id="ocr" class="secondary" type="button">Read text from photo (OCR)</button>
+    <p id="status"></p>
+
+    <label for="name">Name on file</label>
+    <input id="name" autocomplete="off" placeholder="e.g. Sample Patient">
+    <label for="location">Where the paper file lives</label>
+    <input id="location" autocomplete="off" placeholder="e.g. Shelf B, Box 3">
+    <label for="text">Text from photo (check and correct it)</label>
+    <textarea id="text" rows="4"></textarea>
+    <label for="notes">Notes (optional)</label>
+    <input id="notes" autocomplete="off">
+    <button id="save" type="button">Save to this device</button>
+  </section>
+
+  <section>
+    <h2>Find a file</h2>
+    <label for="search">Search by name, location, or text</label>
+    <input id="search" autocomplete="off" placeholder="Start typing a name">
+    <div id="results"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const KEY = "clinic-file-search-records-v1";
+const $ = id => document.getElementById(id);
+const load = () => JSON.parse(localStorage.getItem(KEY) || "[]");
+const store = records => localStorage.setItem(KEY, JSON.stringify(records));
+let photoFile = null;
+
+$("photo").addEventListener("change", event => {
+  photoFile = event.target.files[0] || null;
+  if (photoFile) {
+    $("preview").src = URL.createObjectURL(photoFile);
+    $("preview").style.display = "block";
+  }
+});
+
+$("ocr").addEventListener("click", async () => {
+  if (!photoFile) { $("status").textContent = "Choose a photo first."; return; }
+  if (!window.Tesseract) { $("status").textContent = "OCR library did not load. Check your connection, or type the name manually."; return; }
+  $("status").textContent = "Reading text on this device…";
+  try {
+    const result = await Tesseract.recognize(photoFile, "eng+amh");
+    $("text").value = result.data.text.trim();
+    if (!$("name").value) $("name").value = $("text").value.split("\n").find(Boolean) || "";
+    $("status").textContent = "Done. Please check and correct the text before saving.";
+  } catch (error) {
+    $("status").textContent = "OCR failed. You can still type the name and location manually.";
+  }
+});
+
+$("save").addEventListener("click", () => {
+  const name = $("name").value.trim();
+  const location = $("location").value.trim();
+  if (!name || !location) { $("status").textContent = "Add both a name and where the paper file lives."; return; }
+  const records = load();
+  records.unshift({ id: Date.now(), name, location, text: $("text").value.trim(), notes: $("notes").value.trim() });
+  store(records);
+  ["name", "location", "text", "notes"].forEach(id => $(id).value = "");
+  $("status").textContent = "Saved on this device.";
+  render();
+});
+
+function render() {
+  const query = $("search").value.trim().toLowerCase();
+  const records = load().filter(r =>
+    !query || [r.name, r.location, r.text, r.notes].join(" ").toLowerCase().includes(query));
+  $("results").innerHTML = records.length ? "" : '<p class="muted">No files found yet.</p>';
+  records.forEach(record => {
+    const div = document.createElement("div");
+    div.className = "record";
+    const title = document.createElement("strong"); title.textContent = record.name;
+    const loc = document.createElement("div"); loc.className = "loc"; loc.textContent = record.location;
+    const meta = document.createElement("div"); meta.className = "muted";
+    meta.textContent = [record.notes, record.text].filter(Boolean).join("\n");
+    const remove = document.createElement("button");
+    remove.className = "danger"; remove.textContent = "Remove";
+    remove.onclick = () => { store(load().filter(r => r.id !== record.id)); render(); };
+    div.append(title, loc, meta, remove);
+    $("results").append(div);
+  });
+}
+$("search").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
