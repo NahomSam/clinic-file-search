@@ -18,8 +18,12 @@
   .record { border-top: 1px solid #e3e8e5; padding: 12px 0; }
   .record:first-child { border-top: 0; }
   .loc { color: #176b4d; font-weight: 700; }
+  .card { color: #52615a; font-size: .9rem; }
   .muted { color: #66756d; font-size: .9rem; white-space: pre-wrap; }
+  mark { background: #ffe58a; color: inherit; border-radius: 2px; padding: 0 1px; }
   #status { min-height: 1.2em; color: #52615a; }
+  #duplicate { display: none; background: #fdf6e0; border: 1px solid #e3cf8a; border-radius: 8px; padding: 12px; margin-top: 14px; }
+  #duplicate button { margin-right: 8px; }
   img { max-width: 100%; border-radius: 8px; margin-top: 10px; display: none; }
 </style>
 </head>
@@ -38,24 +42,203 @@
 
     <label for="name">Name on file</label>
     <input id="name" autocomplete="off" placeholder="e.g. Sample Patient">
+    <label for="card">Card number (optional)</label>
+    <input id="card" autocomplete="off" placeholder="e.g. 12345">
     <label for="location">Where the paper file lives</label>
     <input id="location" autocomplete="off" placeholder="e.g. Shelf B, Box 3">
-    <label for="text">Text from photo (check and correct it)</label>
+    <label for="text">Text from photo (check and correct it, especially numbers)</label>
     <textarea id="text" rows="4"></textarea>
     <label for="notes">Notes (optional)</label>
     <input id="notes" autocomplete="off">
     <button id="save" type="button">Save to this device</button>
+    <div id="duplicate" role="alert"></div>
   </section>
 
   <section>
     <h2>Find a file</h2>
-    <label for="search">Search by name, location, or text</label>
+    <label for="search">Search by name, card number, location, or text</label>
     <input id="search" autocomplete="off" placeholder="Start typing a name">
+    <p class="muted">Spelling does not need to be exact — similar spellings and small typing or OCR errors still match.</p>
     <div id="results"></div>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
+"use strict";
+/* ---- Pure matching logic (also exercised by tests) ---- */
+
+// Fold Amharic letters that sound the same but are written differently
+// (OCR and handwriting commonly mix these series).
+const AMHARIC_FOLD = (() => {
+  const map = {};
+  const series = [
+    ["ሀሁሂሃሄህሆ", "ሐሑሒሓሔሕሖ", "ኀኁኂኃኄኅኆ"], // ha
+    ["ሰሱሲሳሴስሶ", "ሠሡሢሣሤሥሦ"],              // sa
+    ["አኡኢኣኤእኦ", "ዐዑዒዓዔዕዖ"],              // a
+    ["ጸጹጺጻጼጽጾ", "ፀፁፂፃፄፅፆ"],              // tsa
+  ];
+  for (const group of series) {
+    const base = group[0];
+    for (const variant of group.slice(1)) {
+      [...variant].forEach((ch, i) => { map[ch] = base[i]; });
+    }
+  }
+  return map;
+})();
+
+function normalizeText(value) {
+  return String(value || "")
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")            // strip Latin accents
+    .toLowerCase()
+    .split("").map(ch => AMHARIC_FOLD[ch] || ch).join("")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")           // punctuation -> space
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+// Fold common Latin transliteration variants of Amharic names so that,
+// for example, Mohammed/Mohamed and Tesfaye/Tesfay match each other.
+function foldLatinToken(token) {
+  return token
+    .replace(/ph/g, "f")
+    .replace(/q/g, "k")
+    .replace(/x/g, "ks")
+    .replace(/ts|tz/g, "s")
+    .replace(/ch/g, "c")
+    .replace(/sh/g, "s")
+    .replace(/(.)\1+/g, "$1")                   // collapse doubled letters
+    .replace(/e$/, "");                          // trailing -e is often dropped
+}
+
+function tokensOf(value) {
+  const normalized = normalizeText(value);
+  return normalized ? normalized.split(" ") : [];
+}
+
+function editDistance(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  const rows = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) rows[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      rows[i][j] = Math.min(
+        rows[i - 1][j] + 1,
+        rows[i][j - 1] + 1,
+        rows[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+  }
+  return rows[a.length][b.length];
+}
+
+// Score how well one query token matches one record token. 0 = no match.
+function tokenScore(queryToken, recordToken) {
+  if (!queryToken || !recordToken) return 0;
+  if (queryToken === recordToken) return 100;
+  const qFold = foldLatinToken(queryToken);
+  const rFold = foldLatinToken(recordToken);
+  if (qFold === rFold) return 90;
+  if (queryToken.length >= 2 &&
+      (recordToken.startsWith(queryToken) || rFold.startsWith(qFold))) return 70;
+  if (queryToken.length >= 3 && recordToken.includes(queryToken)) return 55;
+  // Tolerate small OCR/typing errors on longer tokens.
+  const maxEdits = queryToken.length >= 8 ? 2 : queryToken.length >= 5 ? 1 : 0;
+  if (maxEdits && editDistance(qFold, rFold) <= maxEdits) return 50;
+  return 0;
+}
+
+const SEARCH_FIELDS = [
+  ["name", 3],
+  ["card", 3],
+  ["location", 2],
+  ["notes", 1],
+  ["text", 1],
+];
+
+// Returns [{record, score}] best first. Every query token must match
+// somewhere in the record; partial and fuzzy matches rank lower.
+function searchRecords(records, query) {
+  const queryTokens = tokensOf(query);
+  if (!queryTokens.length) return records.map(record => ({ record, score: 0 }));
+  const results = [];
+  for (const record of records) {
+    let total = 0;
+    let matchedAll = true;
+    for (const queryToken of queryTokens) {
+      let best = 0;
+      for (const [field, weight] of SEARCH_FIELDS) {
+        for (const recordToken of tokensOf(record[field])) {
+          best = Math.max(best, tokenScore(queryToken, recordToken) * weight);
+        }
+        // Card numbers may be typed with/without separators.
+        if (field === "card" && record.card) {
+          const digits = String(record.card).replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+          if (digits && digits.includes(queryToken)) best = Math.max(best, 95 * weight);
+        }
+      }
+      if (!best) { matchedAll = false; break; }
+      total += best;
+    }
+    if (matchedAll) results.push({ record, score: total });
+  }
+  return results.sort((a, b) => b.score - a.score);
+}
+
+function normalizeCard(value) {
+  return String(value || "").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+}
+
+// Are two names plausibly the same person? Same token count and every
+// token an exact/folded/fuzzy match.
+function namesSimilar(a, b) {
+  const aTokens = tokensOf(a);
+  const bTokens = tokensOf(b);
+  if (!aTokens.length || aTokens.length !== bTokens.length) return false;
+  return aTokens.every((token, i) => tokenScore(token, bTokens[i]) >= 50);
+}
+
+// Possible duplicates for a candidate record. A matching card number is a
+// strong signal; a very similar name at the same location is a weaker one.
+// Same name at a different location is NOT flagged: different people can
+// share a name.
+function findDuplicates(records, candidate) {
+  const candidateCard = normalizeCard(candidate.card);
+  const candidateLocation = normalizeText(candidate.location);
+  const duplicates = [];
+  for (const record of records) {
+    if (candidateCard && normalizeCard(record.card) === candidateCard) {
+      duplicates.push({ record, reason: "same card number" });
+    } else if (
+      candidateLocation &&
+      normalizeText(record.location) === candidateLocation &&
+      namesSimilar(candidate.name, record.name)
+    ) {
+      duplicates.push({ record, reason: "very similar name at the same location" });
+    }
+  }
+  return duplicates;
+}
+
+function escapeHtml(value) {
+  return String(value || "").replace(/[&<>"']/g, ch =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+// Highlight query matches (exact, prefix, or fuzzy token) in a field.
+function highlight(value, query) {
+  const queryTokens = tokensOf(query);
+  if (!queryTokens.length) return escapeHtml(value);
+  return String(value || "").split(/(\s+)/).map(part => {
+    if (!part.trim()) return part;
+    const partTokens = tokensOf(part);
+    const hit = partTokens.some(partToken =>
+      queryTokens.some(queryToken => tokenScore(queryToken, partToken) > 0));
+    return hit ? "<mark>" + escapeHtml(part) + "</mark>" : escapeHtml(part);
+  }).join("");
+}
+
+/* ---- App wiring ---- */
 const KEY = "clinic-file-search-records-v1";
 const $ = id => document.getElementById(id);
 const load = () => JSON.parse(localStorage.getItem(KEY) || "[]");
@@ -78,41 +261,147 @@ $("ocr").addEventListener("click", async () => {
     const result = await Tesseract.recognize(photoFile, "eng+amh");
     $("text").value = result.data.text.trim();
     if (!$("name").value) $("name").value = $("text").value.split("\n").find(Boolean) || "";
-    $("status").textContent = "Done. Please check and correct the text before saving.";
+    $("status").textContent = "Done. Please check and correct the text before saving, especially numbers.";
   } catch (error) {
     $("status").textContent = "OCR failed. You can still type the name and location manually.";
   }
 });
 
-$("save").addEventListener("click", () => {
-  const name = $("name").value.trim();
-  const location = $("location").value.trim();
-  if (!name || !location) { $("status").textContent = "Add both a name and where the paper file lives."; return; }
+function readForm() {
+  return {
+    name: $("name").value.trim(),
+    card: $("card").value.trim(),
+    location: $("location").value.trim(),
+    text: $("text").value.trim(),
+    notes: $("notes").value.trim(),
+  };
+}
+
+function clearForm() {
+  ["name", "card", "location", "text", "notes"].forEach(id => $(id).value = "");
+  $("duplicate").style.display = "none";
+  $("duplicate").innerHTML = "";
+}
+
+function saveNew(candidate) {
   const records = load();
-  records.unshift({ id: Date.now(), name, location, text: $("text").value.trim(), notes: $("notes").value.trim() });
+  records.unshift({ id: Date.now(), ...candidate });
   store(records);
-  ["name", "location", "text", "notes"].forEach(id => $(id).value = "");
+  clearForm();
   $("status").textContent = "Saved on this device.";
   render();
+}
+
+function showDuplicateWarning(candidate, duplicates) {
+  const box = $("duplicate");
+  box.innerHTML = "";
+  const heading = document.createElement("strong");
+  heading.textContent = "This might already be saved:";
+  box.append(heading);
+  duplicates.forEach(({ record, reason }) => {
+    const line = document.createElement("div");
+    line.textContent =
+      `${record.name}${record.card ? " · Card " + record.card : ""} · ${record.location} (${reason})`;
+    box.append(line);
+  });
+  const hint = document.createElement("div");
+  hint.className = "muted";
+  hint.textContent = "If this is a different person with a similar name, save anyway.";
+  box.append(hint);
+
+  const saveAnyway = document.createElement("button");
+  saveAnyway.type = "button";
+  saveAnyway.textContent = "Save anyway";
+  saveAnyway.onclick = () => saveNew(candidate);
+
+  const updateExisting = document.createElement("button");
+  updateExisting.type = "button";
+  updateExisting.className = "secondary";
+  updateExisting.textContent = "Update existing location";
+  updateExisting.onclick = () => {
+    const targetId = duplicates[0].record.id;
+    const records = load().map(record => record.id === targetId
+      ? { ...record, location: candidate.location,
+          card: candidate.card || record.card,
+          notes: candidate.notes || record.notes,
+          text: candidate.text || record.text }
+      : record);
+    store(records);
+    clearForm();
+    $("status").textContent = "Existing record updated on this device.";
+    render();
+  };
+
+  const cancel = document.createElement("button");
+  cancel.type = "button";
+  cancel.className = "secondary";
+  cancel.textContent = "Cancel";
+  cancel.onclick = () => {
+    box.style.display = "none";
+    box.innerHTML = "";
+    $("status").textContent = "Not saved. Check the existing record below.";
+    $("search").value = candidate.card || candidate.name;
+    render();
+  };
+
+  box.append(saveAnyway, updateExisting, cancel);
+  box.style.display = "block";
+}
+
+$("save").addEventListener("click", () => {
+  const candidate = readForm();
+  if (!candidate.name || !candidate.location) {
+    $("status").textContent = "Add both a name and where the paper file lives.";
+    return;
+  }
+  const duplicates = findDuplicates(load(), candidate);
+  if (duplicates.length) {
+    showDuplicateWarning(candidate, duplicates);
+    $("status").textContent = "Possible duplicate — choose what to do below.";
+    return;
+  }
+  saveNew(candidate);
 });
 
 function render() {
-  const query = $("search").value.trim().toLowerCase();
-  const records = load().filter(r =>
-    !query || [r.name, r.location, r.text, r.notes].join(" ").toLowerCase().includes(query));
-  $("results").innerHTML = records.length ? "" : '<p class="muted">No files found yet.</p>';
-  records.forEach(record => {
+  const query = $("search").value.trim();
+  const records = load();
+  const results = searchRecords(records, query);
+  const container = $("results");
+  container.innerHTML = "";
+  if (!results.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = query
+      ? "No files found. Try part of the name, a different spelling, the card number, or the shelf/box location."
+      : "No files saved yet. Add one above.";
+    container.append(empty);
+    return;
+  }
+  results.forEach(({ record }) => {
     const div = document.createElement("div");
     div.className = "record";
-    const title = document.createElement("strong"); title.textContent = record.name;
-    const loc = document.createElement("div"); loc.className = "loc"; loc.textContent = record.location;
-    const meta = document.createElement("div"); meta.className = "muted";
+    const title = document.createElement("strong");
+    title.innerHTML = highlight(record.name, query);
+    const loc = document.createElement("div");
+    loc.className = "loc";
+    loc.innerHTML = highlight(record.location, query);
+    div.append(title, loc);
+    if (record.card) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = "Card " + highlight(record.card, query);
+      div.append(card);
+    }
+    const meta = document.createElement("div");
+    meta.className = "muted";
     meta.textContent = [record.notes, record.text].filter(Boolean).join("\n");
     const remove = document.createElement("button");
-    remove.className = "danger"; remove.textContent = "Remove";
+    remove.className = "danger";
+    remove.textContent = "Remove";
     remove.onclick = () => { store(load().filter(r => r.id !== record.id)); render(); };
-    div.append(title, loc, meta, remove);
-    $("results").append(div);
+    div.append(meta, remove);
+    container.append(div);
   });
 }
 $("search").addEventListener("input", render);

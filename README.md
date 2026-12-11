@@ -24,11 +24,35 @@ This is an early prototype for testing with sample or blank forms only. Do not u
 
 What works in `index.html`:
 
-- Add a file record with a name, physical location, and notes.
+- Add a file record with a name, optional card number, physical location, and notes.
 - Attach a photo and run browser-based OCR (English + Amharic via Tesseract.js).
 - Edit the OCR text before saving.
-- Search saved records by name, location, notes, or OCR text.
+- **Forgiving search** by name, card number, location, notes, or OCR text:
+  case and punctuation are ignored, Amharic letters that sound the same are
+  treated as equal, common Latin transliteration variants match (for example
+  Mohammed/Mohamed, Tesfaye/Tesfay), partial names match, and small typing or
+  OCR errors in longer words are tolerated. Best matches rank first and
+  matched terms are highlighted.
+- **Duplicate warning** when saving: if the same card number already exists,
+  or a very similar name is already saved at the same location, the app shows
+  the existing record and offers Save anyway / Update existing location /
+  Cancel. The same name at a different location is not flagged, because
+  different people can share a name.
 - Records are stored in the browser's local storage on that device.
+
+## OCR test (10 December 2026)
+
+Tested on an invented sample file cover (no real patient data) using the same
+English + Amharic Tesseract setup:
+
+- Clean printed sample: 92% confidence, every line read correctly, including
+  the printed Amharic name.
+- Smaller, tilted, compressed sample: 89% confidence, Amharic name still
+  correct, but one card-number digit was wrong.
+
+Conclusion: printed Amharic names are searchable, which supports the core
+idea. Numbers are the weak point, so the check-and-correct step matters most
+for card numbers. Handwriting and real clinic forms are still untested.
 
 Known limits:
 
@@ -51,7 +75,7 @@ Use sample forms with invented names while testing.
 
 ## Roadmap
 
-- Test OCR accuracy on printed Amharic and English sample forms.
+- Test OCR on handwriting and real (blank/sample) clinic forms.
 - Talk to clinic staff about how files are stored and found today.
 - Make the tool work fully offline on low-cost Android phones.
 - Add backup/export that clinics control.
