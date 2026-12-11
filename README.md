@@ -39,6 +39,20 @@ What works in `index.html`:
   Cancel. The same name at a different location is not flagged, because
   different people can share a name.
 - Records are stored in the browser's local storage on that device.
+- **Amharic interface**: English / አማርኛ toggle at the top translates the
+  whole UI; the choice is remembered on the device.
+- **Photo thumbnail**: a compressed copy of the file-cover photo is saved
+  with the record (on-device only) and shown in search results, so staff can
+  visually confirm the right folder. It can be removed per record; if device
+  storage fills up, records save without the photo and the app warns.
+- **Backup / restore**: export a JSON backup (full restore, including
+  photos) or a CSV list; import a JSON backup by merging (duplicates
+  skipped) or replacing. ⚠️ A backup file contains the patient file index —
+  store it safely, like a patient register.
+- **Installable / offline (PWA)**: on the hosted HTTPS site, "Install app"
+  adds it to the home screen; the app shell is cached so it opens offline.
+  OCR still needs a connection the first time its library/language data
+  loads.
 
 ## OCR test (10 December 2026)
 
@@ -57,9 +71,11 @@ for card numbers. Handwriting and real clinic forms are still untested.
 Known limits:
 
 - Amharic OCR accuracy on real clinic forms is untested. Handwriting is likely to be poor.
-- Photos are not stored, only the text index, to keep the prototype small.
-- There is no backup, sync, user account, or access control yet.
-- Loading the OCR library currently needs an internet connection; the goal is fully offline use.
+- There is no sync, user account, or access control yet. Anyone with the
+  unlocked phone can see the index — use device lock/PIN.
+- Loading the OCR library and its language data needs an internet connection
+  at least the first time; fully offline OCR is still a goal.
+- The install icon is SVG; some older Android launchers prefer PNG icons.
 
 ## Try it
 
@@ -77,9 +93,8 @@ Use sample forms with invented names while testing.
 
 - Test OCR on handwriting and real (blank/sample) clinic forms.
 - Talk to clinic staff about how files are stored and found today.
-- Make the tool work fully offline on low-cost Android phones.
-- Add backup/export that clinics control.
-- Add a simple Amharic interface.
+- Make OCR work fully offline on low-cost Android phones.
+- PNG install icons and a clinic pilot with sample forms.
 
 ## License
 

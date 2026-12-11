@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinic File Search</title>
+<meta name="theme-color" content="#176b4d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f5; color: #1c2420; }
   main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
@@ -25,41 +28,65 @@
   #duplicate { display: none; background: #fdf6e0; border: 1px solid #e3cf8a; border-radius: 8px; padding: 12px; margin-top: 14px; }
   #duplicate button { margin-right: 8px; }
   img { max-width: 100%; border-radius: 8px; margin-top: 10px; display: none; }
+  img.thumb { display: block; max-width: 160px; }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .toolbar button { margin-top: 0; padding: 8px 12px; }
+  .toolbar button[aria-pressed="true"] { background: #176b4d; color: #fff; }
+  .warn { background: #fdf6e0; border: 1px solid #e3cf8a; border-radius: 8px; padding: 10px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Clinic File Search</h1>
-  <p class="sub">Index paper files on this device. Nothing is uploaded. Prototype: use sample forms only, not real patient records.</p>
+  <div class="toolbar" role="group" aria-label="Language">
+    <button id="lang-en" class="secondary" type="button" aria-pressed="true">English</button>
+    <button id="lang-am" class="secondary" type="button" aria-pressed="false">አማርኛ</button>
+    <button id="install" class="secondary" type="button" hidden>Install app</button>
+  </div>
+  <h1 data-i18n="title">Clinic File Search</h1>
+  <p class="sub" data-i18n="subtitle">Index paper files on this device. Nothing is uploaded. Prototype: use sample forms only, not real patient records.</p>
 
   <section>
-    <h2>Add a file</h2>
-    <label for="photo">Photo of file cover (optional)</label>
+    <h2 data-i18n="addFile">Add a file</h2>
+    <label for="photo" data-i18n="photoLabel">Photo of file cover (optional)</label>
     <input id="photo" type="file" accept="image/*" capture="environment">
     <img id="preview" alt="Selected file cover">
-    <button id="ocr" class="secondary" type="button">Read text from photo (OCR)</button>
+    <button id="ocr" class="secondary" type="button" data-i18n="ocrBtn">Read text from photo (OCR)</button>
+    <button id="remove-photo" class="secondary" type="button" hidden data-i18n="removePhoto">Remove photo</button>
     <p id="status"></p>
 
-    <label for="name">Name on file</label>
-    <input id="name" autocomplete="off" placeholder="e.g. Sample Patient">
-    <label for="card">Card number (optional)</label>
-    <input id="card" autocomplete="off" placeholder="e.g. 12345">
-    <label for="location">Where the paper file lives</label>
-    <input id="location" autocomplete="off" placeholder="e.g. Shelf B, Box 3">
-    <label for="text">Text from photo (check and correct it, especially numbers)</label>
+    <label for="name" data-i18n="nameLabel">Name on file</label>
+    <input id="name" autocomplete="off" data-i18n-ph="namePh" placeholder="e.g. Sample Patient">
+    <label for="card" data-i18n="cardLabel">Card number (optional)</label>
+    <input id="card" autocomplete="off" data-i18n-ph="cardPh" placeholder="e.g. 12345">
+    <label for="location" data-i18n="locationLabel">Where the paper file lives</label>
+    <input id="location" autocomplete="off" data-i18n-ph="locationPh" placeholder="e.g. Shelf B, Box 3">
+    <label for="text" data-i18n="textLabel">Text from photo (check and correct it, especially numbers)</label>
     <textarea id="text" rows="4"></textarea>
-    <label for="notes">Notes (optional)</label>
+    <label for="notes" data-i18n="notesLabel">Notes (optional)</label>
     <input id="notes" autocomplete="off">
-    <button id="save" type="button">Save to this device</button>
+    <button id="save" type="button" data-i18n="saveBtn">Save to this device</button>
     <div id="duplicate" role="alert"></div>
   </section>
 
   <section>
-    <h2>Find a file</h2>
-    <label for="search">Search by name, card number, location, or text</label>
-    <input id="search" autocomplete="off" placeholder="Start typing a name">
-    <p class="muted">Spelling does not need to be exact — similar spellings and small typing or OCR errors still match.</p>
+    <h2 data-i18n="findFile">Find a file</h2>
+    <label for="search" data-i18n="searchLabel">Search by name, card number, location, or text</label>
+    <input id="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Start typing a name">
+    <p class="muted" data-i18n="searchHint">Spelling does not need to be exact — similar spellings and small typing or OCR errors still match.</p>
     <div id="results"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="backupTitle">Backup and restore</h2>
+    <p class="warn" data-i18n="backupWarn">Warning: an exported backup file contains the patient file index (names, card numbers, locations, photos). Store it safely, like a patient register. Do not send it to people who should not see it.</p>
+    <button id="export-json" class="secondary" type="button" data-i18n="exportJson">Export backup (JSON)</button>
+    <button id="export-csv" class="secondary" type="button" data-i18n="exportCsv">Export list (CSV)</button>
+    <label for="import-file" data-i18n="importLabel">Restore from a JSON backup</label>
+    <input id="import-file" type="file" accept="application/json,.json">
+    <label><input type="radio" name="import-mode" value="merge" checked style="width:auto"> <span data-i18n="importMerge">Merge with existing records (skip duplicates)</span></label>
+    <label><input type="radio" name="import-mode" value="replace" style="width:auto"> <span data-i18n="importReplace">Replace all existing records</span></label>
+    <button id="import-btn" class="secondary" type="button" data-i18n="importBtn">Import backup</button>
+    <p id="backup-status" class="muted"></p>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -240,35 +267,194 @@ function highlight(value, query) {
 
 /* ---- App wiring ---- */
 const KEY = "clinic-file-search-records-v1";
+const LANG_KEY = "clinic-file-search-lang";
+const STRINGS = {
+  en: {
+    title: "Clinic File Search",
+    subtitle: "Index paper files on this device. Nothing is uploaded. Prototype: use sample forms only, not real patient records.",
+    addFile: "Add a file", photoLabel: "Photo of file cover (optional)",
+    ocrBtn: "Read text from photo (OCR)", removePhoto: "Remove photo",
+    nameLabel: "Name on file", namePh: "e.g. Sample Patient",
+    cardLabel: "Card number (optional)", cardPh: "e.g. 12345",
+    locationLabel: "Where the paper file lives", locationPh: "e.g. Shelf B, Box 3",
+    textLabel: "Text from photo (check and correct it, especially numbers)",
+    notesLabel: "Notes (optional)", saveBtn: "Save to this device",
+    findFile: "Find a file",
+    searchLabel: "Search by name, card number, location, or text",
+    searchPh: "Start typing a name",
+    searchHint: "Spelling does not need to be exact — similar spellings and small typing or OCR errors still match.",
+    backupTitle: "Backup and restore",
+    backupWarn: "Warning: an exported backup file contains the patient file index (names, card numbers, locations, photos). Store it safely, like a patient register. Do not send it to people who should not see it.",
+    exportJson: "Export backup (JSON)", exportCsv: "Export list (CSV)",
+    importLabel: "Restore from a JSON backup",
+    importMerge: "Merge with existing records (skip duplicates)",
+    importReplace: "Replace all existing records",
+    importBtn: "Import backup", install: "Install app",
+    choosePhoto: "Choose a photo first.",
+    ocrNoLib: "OCR library did not load. Check your connection, or type the name manually.",
+    ocrReading: "Reading text on this device…",
+    ocrDone: "Done. Please check and correct the text before saving, especially numbers.",
+    ocrFail: "OCR failed. You can still type the name and location manually.",
+    saved: "Saved on this device.",
+    savedNoPhoto: "Saved, but the photo was too large for device storage, so it was not kept.",
+    updated: "Existing record updated on this device.",
+    needNameLoc: "Add both a name and where the paper file lives.",
+    dupChoose: "Possible duplicate — choose what to do below.",
+    dupHeading: "This might already be saved:",
+    dupHint: "If this is a different person with a similar name, save anyway.",
+    saveAnyway: "Save anyway", updateExisting: "Update existing location", cancel: "Cancel",
+    notSaved: "Not saved. Check the existing record below.",
+    sameCard: "same card number", similarNameLoc: "very similar name at the same location",
+    cardWord: "Card", remove: "Remove", removePhotoBtn: "Remove photo",
+    noResults: "No files found. Try part of the name, a different spelling, the card number, or the shelf/box location.",
+    noFiles: "No files saved yet. Add one above.",
+    exported: "Backup exported. Store the file safely.",
+    importChoose: "Choose a backup file first.",
+    importBad: "That file is not a valid backup.",
+    importDone: "Import finished: {added} added, {skipped} skipped as duplicates.",
+    importReplaced: "Import finished: records replaced with {added} from the backup.",
+    storageFull: "Device storage is full. Export a backup, then remove some records or photos.",
+  },
+  am: {
+    title: "የክሊኒክ ፋይል ፍለጋ",
+    subtitle: "የወረቀት ፋይሎችን በዚህ መሣሪያ ላይ ይመዝግቡ። ምንም አይላክም። ይህ ሙከራ ነው፦ የናሙና ቅጾችን ብቻ ይጠቀሙ፣ እውነተኛ የታካሚ መዝገብ አይደለም።",
+    addFile: "ፋይል ጨምር", photoLabel: "የፋይሉ ሽፋን ፎቶ (አማራጭ)",
+    ocrBtn: "ከፎቶ ጽሑፍ አንብብ (OCR)", removePhoto: "ፎቶውን አስወግድ",
+    nameLabel: "በፋይሉ ላይ ያለው ስም", namePh: "ምሳሌ፦ የናሙና ታካሚ",
+    cardLabel: "የካርድ ቁጥር (አማራጭ)", cardPh: "ምሳሌ፦ 12345",
+    locationLabel: "የወረቀት ፋይሉ የሚገኝበት ቦታ", locationPh: "ምሳሌ፦ መደርደሪያ B፣ ሳጥን 3",
+    textLabel: "ከፎቶ የተነበበ ጽሑፍ (ይፈትሹና ያርሙ፣ በተለይ ቁጥሮችን)",
+    notesLabel: "ማስታወሻ (አማራጭ)", saveBtn: "በዚህ መሣሪያ ላይ አስቀምጥ",
+    findFile: "ፋይል ፈልግ",
+    searchLabel: "በስም፣ በካርድ ቁጥር፣ በቦታ ወይም በጽሑፍ ፈልግ",
+    searchPh: "ስም መጻፍ ጀምር",
+    searchHint: "ፊደል በትክክል መጻፍ አያስፈልግም — ተመሳሳይ አጻጻፍና ትናንሽ ስህተቶችም ይገኛሉ።",
+    backupTitle: "ምትኬ እና መልሶ ማግኘት",
+    backupWarn: "ማስጠንቅቂያ፦ የወጣው የምትኬ ፋይል የታካሚ ፋይል መዝገብን ይዟል (ስሞች፣ የካርድ ቁጥሮች፣ ቦታዎች፣ ፎቶዎች)። እንደ ታካሚ መዝገብ ደህንነቱ በተጠበቀ ቦታ ያስቀምጡት። ለማይገባቸው ሰዎች አይላኩ።",
+    exportJson: "ምትኬ አውጣ (JSON)", exportCsv: "ዝርዝር አውጣ (CSV)",
+    importLabel: "ከJSON ምትኬ መልስ",
+    importMerge: "ከነባር መዝገቦች ጋር አዋህድ (ድግግሞሽ ዝለል)",
+    importReplace: "ሁሉንም ነባር መዝገቦች ቀይር",
+    importBtn: "ምትኬ አስገባ", install: "መተግበሪያውን ጫን",
+    choosePhoto: "መጀመሪያ ፎቶ ይምረጡ።",
+    ocrNoLib: "OCR አልተጫነም። ግንኙነትዎን ይፈትሹ ወይም ስሙን በእጅ ይጻፉ።",
+    ocrReading: "በዚህ መሣሪያ ላይ ጽሑፍ እያነበበ ነው…",
+    ocrDone: "ተጠናቋል። ከማስቀመጥዎ በፊት ጽሑፉን ይፈትሹና ያርሙ፣ በተለይ ቁጥሮችን።",
+    ocrFail: "OCR አልተሳካም። ስሙንና ቦታውን በእጅ መጻፍ ይችላሉ።",
+    saved: "በዚህ መሣሪያ ላይ ተቀምጧል።",
+    savedNoPhoto: "ተቀምጧል፣ ነገር ግን ፎቶው ለመሣሪያ ማከማቻ በጣም ትልቅ ስለነበር አልተቀመጠም።",
+    updated: "ነባሩ መዝገብ በዚህ መሣሪያ ላይ ተዘምኗል።",
+    needNameLoc: "ስምና የወረቀት ፋይሉ የሚገኝበትን ቦታ ሁለቱንም ይጨምሩ።",
+    dupChoose: "ድግግሞሽ ሊሆን ይችላል — ከታች ምን ማድረግ እንደሚፈልጉ ይምረጡ።",
+    dupHeading: "ይህ ቀድሞ ተቀምጦ ሊሆን ይችላል፦",
+    dupHint: "ተመሳሳይ ስም ያለው ሌላ ሰው ከሆነ፣ እንዳለ ያስቀምጡ።",
+    saveAnyway: "እንዳለ አስቀምጥ", updateExisting: "ነባሩን ቦታ አዘምን", cancel: "ሰርዝ",
+    notSaved: "አልተቀመጠም። ከታች ያለውን ነባር መዝገብ ይፈትሹ።",
+    sameCard: "ተመሳሳይ የካርድ ቁጥር", similarNameLoc: "በተመሳሳይ ቦታ በጣም ተመሳሳይ ስም",
+    cardWord: "ካርድ", remove: "አስወግድ", removePhotoBtn: "ፎቶውን አስወግድ",
+    noResults: "ምንም ፋይል አልተገኘም። የስሙን ክፍል፣ ሌላ አጻጻፍ፣ የካርድ ቁጥሩን ወይም የመደርደሪያ/ሳጥን ቦታውን ይሞክሩ።",
+    noFiles: "እስካሁን ምንም ፋይል አልተቀመጠም። ከላይ ይጨምሩ።",
+    exported: "ምትኬ ወጥቷል። ፋይሉን ደህንነቱ በተጠበቀ ቦታ ያስቀምጡ።",
+    importChoose: "መጀመሪያ የምትኬ ፋይል ይምረጡ።",
+    importBad: "ያ ፋይል ትክክለኛ ምትኬ አይደለም።",
+    importDone: "ማስገባቱ ተጠናቋል፦ {added} ተጨምረዋል፣ {skipped} እንደ ድግግሞሽ ተዝለዋል።",
+    importReplaced: "ማስገባቱ ተጠናቋል፦ መዝገቦች ከምትኬው በ{added} ተተክተዋል።",
+    storageFull: "የመሣሪያ ማከማቻ ሞልቷል። ምትኬ አውጥተው፣ አንዳንድ መዝገቦችን ወይም ፎቶዎችን ያስወግዱ።",
+  },
+};
+let lang = localStorage.getItem(LANG_KEY) === "am" ? "am" : "en";
+const t = key => (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.en[key] || key;
+function applyLang() {
+  document.documentElement.lang = lang === "am" ? "am" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $("lang-en").setAttribute("aria-pressed", String(lang === "en"));
+  $("lang-am").setAttribute("aria-pressed", String(lang === "am"));
+  $("install").textContent = t("install");
+  render();
+}
+$("lang-en").addEventListener("click", () => { lang = "en"; localStorage.setItem(LANG_KEY, lang); applyLang(); });
+$("lang-am").addEventListener("click", () => { lang = "am"; localStorage.setItem(LANG_KEY, lang); applyLang(); });
 const $ = id => document.getElementById(id);
 const load = () => JSON.parse(localStorage.getItem(KEY) || "[]");
-const store = records => localStorage.setItem(KEY, JSON.stringify(records));
+// Returns true if saved as-is; if storage is full, retries without photos
+// and returns "no-photo"; returns false if it still cannot save.
+function store(records) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(records));
+    return true;
+  } catch (error) {
+    try {
+      const stripped = records.map(({ thumb, ...rest }) => rest);
+      localStorage.setItem(KEY, JSON.stringify(stripped));
+      return "no-photo";
+    } catch (error2) {
+      return false;
+    }
+  }
+}
 let photoFile = null;
+let pendingThumb = "";
 
-$("photo").addEventListener("change", event => {
+// Compress the chosen photo to a small thumbnail data URL for local storage.
+function makeThumbnail(file) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const maxSide = 320;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        let dataUrl = canvas.toDataURL("image/jpeg", 0.7);
+        if (dataUrl.length > 60000) dataUrl = canvas.toDataURL("image/jpeg", 0.45);
+        resolve(dataUrl.length > 90000 ? "" : dataUrl);
+      } catch (error) { resolve(""); }
+      URL.revokeObjectURL(img.src);
+    };
+    img.onerror = () => resolve("");
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+$("photo").addEventListener("change", async event => {
   photoFile = event.target.files[0] || null;
+  pendingThumb = "";
   if (photoFile) {
     $("preview").src = URL.createObjectURL(photoFile);
     $("preview").style.display = "block";
+    $("remove-photo").hidden = false;
+    pendingThumb = await makeThumbnail(photoFile);
   }
+});
+$("remove-photo").addEventListener("click", () => {
+  photoFile = null;
+  pendingThumb = "";
+  $("photo").value = "";
+  $("preview").removeAttribute("src");
+  $("preview").style.display = "none";
+  $("remove-photo").hidden = true;
 });
 
 $("ocr").addEventListener("click", async () => {
-  if (!photoFile) { $("status").textContent = "Choose a photo first."; return; }
-  if (!window.Tesseract) { $("status").textContent = "OCR library did not load. Check your connection, or type the name manually."; return; }
-  $("status").textContent = "Reading text on this device…";
+  if (!photoFile) { $("status").textContent = t("choosePhoto"); return; }
+  if (!window.Tesseract) { $("status").textContent = t("ocrNoLib"); return; }
+  $("status").textContent = t("ocrReading");
   try {
     const result = await Tesseract.recognize(photoFile, "eng+amh");
     $("text").value = result.data.text.trim();
     if (!$("name").value) $("name").value = $("text").value.split("\n").find(Boolean) || "";
-    $("status").textContent = "Done. Please check and correct the text before saving, especially numbers.";
+    $("status").textContent = t("ocrDone");
   } catch (error) {
-    $("status").textContent = "OCR failed. You can still type the name and location manually.";
+    $("status").textContent = t("ocrFail");
   }
 });
 
 function readForm() {
   return {
+    thumb: pendingThumb,
     name: $("name").value.trim(),
     card: $("card").value.trim(),
     location: $("location").value.trim(),
@@ -279,6 +465,7 @@ function readForm() {
 
 function clearForm() {
   ["name", "card", "location", "text", "notes"].forEach(id => $(id).value = "");
+  $("remove-photo").click();
   $("duplicate").style.display = "none";
   $("duplicate").innerHTML = "";
 }
@@ -286,9 +473,11 @@ function clearForm() {
 function saveNew(candidate) {
   const records = load();
   records.unshift({ id: Date.now(), ...candidate });
-  store(records);
+  const result = store(records);
   clearForm();
-  $("status").textContent = "Saved on this device.";
+  $("status").textContent =
+    result === true ? t("saved") :
+    result === "no-photo" ? t("savedNoPhoto") : t("storageFull");
   render();
 }
 
@@ -296,28 +485,28 @@ function showDuplicateWarning(candidate, duplicates) {
   const box = $("duplicate");
   box.innerHTML = "";
   const heading = document.createElement("strong");
-  heading.textContent = "This might already be saved:";
+  heading.textContent = t("dupHeading");
   box.append(heading);
   duplicates.forEach(({ record, reason }) => {
     const line = document.createElement("div");
     line.textContent =
-      `${record.name}${record.card ? " · Card " + record.card : ""} · ${record.location} (${reason})`;
+      `${record.name}${record.card ? " · " + t("cardWord") + " " + record.card : ""} · ${record.location} (${reason === "same card number" ? t("sameCard") : t("similarNameLoc")})`;
     box.append(line);
   });
   const hint = document.createElement("div");
   hint.className = "muted";
-  hint.textContent = "If this is a different person with a similar name, save anyway.";
+  hint.textContent = t("dupHint");
   box.append(hint);
 
   const saveAnyway = document.createElement("button");
   saveAnyway.type = "button";
-  saveAnyway.textContent = "Save anyway";
+  saveAnyway.textContent = t("saveAnyway");
   saveAnyway.onclick = () => saveNew(candidate);
 
   const updateExisting = document.createElement("button");
   updateExisting.type = "button";
   updateExisting.className = "secondary";
-  updateExisting.textContent = "Update existing location";
+  updateExisting.textContent = t("updateExisting");
   updateExisting.onclick = () => {
     const targetId = duplicates[0].record.id;
     const records = load().map(record => record.id === targetId
@@ -328,18 +517,18 @@ function showDuplicateWarning(candidate, duplicates) {
       : record);
     store(records);
     clearForm();
-    $("status").textContent = "Existing record updated on this device.";
+    $("status").textContent = t("updated");
     render();
   };
 
   const cancel = document.createElement("button");
   cancel.type = "button";
   cancel.className = "secondary";
-  cancel.textContent = "Cancel";
+  cancel.textContent = t("cancel");
   cancel.onclick = () => {
     box.style.display = "none";
     box.innerHTML = "";
-    $("status").textContent = "Not saved. Check the existing record below.";
+    $("status").textContent = t("notSaved");
     $("search").value = candidate.card || candidate.name;
     render();
   };
@@ -351,13 +540,13 @@ function showDuplicateWarning(candidate, duplicates) {
 $("save").addEventListener("click", () => {
   const candidate = readForm();
   if (!candidate.name || !candidate.location) {
-    $("status").textContent = "Add both a name and where the paper file lives.";
+    $("status").textContent = t("needNameLoc");
     return;
   }
   const duplicates = findDuplicates(load(), candidate);
   if (duplicates.length) {
     showDuplicateWarning(candidate, duplicates);
-    $("status").textContent = "Possible duplicate — choose what to do below.";
+    $("status").textContent = t("dupChoose");
     return;
   }
   saveNew(candidate);
@@ -373,8 +562,8 @@ function render() {
     const empty = document.createElement("p");
     empty.className = "muted";
     empty.textContent = query
-      ? "No files found. Try part of the name, a different spelling, the card number, or the shelf/box location."
-      : "No files saved yet. Add one above.";
+      ? t("noResults")
+      : t("noFiles");
     container.append(empty);
     return;
   }
@@ -387,10 +576,25 @@ function render() {
     loc.className = "loc";
     loc.innerHTML = highlight(record.location, query);
     div.append(title, loc);
+    if (record.thumb) {
+      const thumb = document.createElement("img");
+      thumb.className = "thumb";
+      thumb.src = record.thumb;
+      thumb.alt = record.name;
+      div.append(thumb);
+      const removePhoto = document.createElement("button");
+      removePhoto.className = "secondary";
+      removePhoto.textContent = t("removePhotoBtn");
+      removePhoto.onclick = () => {
+        store(load().map(r => r.id === record.id ? { ...r, thumb: "" } : r));
+        render();
+      };
+      div.append(removePhoto);
+    }
     if (record.card) {
       const card = document.createElement("div");
       card.className = "card";
-      card.innerHTML = "Card " + highlight(record.card, query);
+      card.innerHTML = escapeHtml(t("cardWord")) + " " + highlight(record.card, query);
       div.append(card);
     }
     const meta = document.createElement("div");
@@ -398,14 +602,94 @@ function render() {
     meta.textContent = [record.notes, record.text].filter(Boolean).join("\n");
     const remove = document.createElement("button");
     remove.className = "danger";
-    remove.textContent = "Remove";
+    remove.textContent = t("remove");
     remove.onclick = () => { store(load().filter(r => r.id !== record.id)); render(); };
     div.append(meta, remove);
     container.append(div);
   });
 }
 $("search").addEventListener("input", render);
-render();
+
+/* ---- Export / import ---- */
+function download(filename, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function csvCell(value) {
+  const text = String(value || "");
+  return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+}
+$("export-json").addEventListener("click", () => {
+  download("clinic-file-search-backup.json",
+    JSON.stringify({ app: "clinic-file-search", version: 1, exportedAt: new Date().toISOString(), records: load() }, null, 2),
+    "application/json");
+  $("backup-status").textContent = t("exported");
+});
+$("export-csv").addEventListener("click", () => {
+  const rows = [["name", "card", "location", "notes", "text"]];
+  load().forEach(r => rows.push([r.name, r.card, r.location, r.notes, r.text]));
+  download("clinic-file-search-list.csv",
+    rows.map(row => row.map(csvCell).join(",")).join("\n"), "text/csv");
+  $("backup-status").textContent = t("exported");
+});
+$("import-btn").addEventListener("click", async () => {
+  const file = $("import-file").files[0];
+  if (!file) { $("backup-status").textContent = t("importChoose"); return; }
+  let incoming;
+  try {
+    const parsed = JSON.parse(await file.text());
+    incoming = Array.isArray(parsed) ? parsed : parsed.records;
+    if (!Array.isArray(incoming)) throw new Error("bad backup");
+    incoming = incoming.filter(r => r && r.name && r.location)
+      .map(r => ({ id: r.id || Date.now() + Math.random(), name: String(r.name),
+        card: String(r.card || ""), location: String(r.location),
+        text: String(r.text || ""), notes: String(r.notes || ""),
+        thumb: typeof r.thumb === "string" && r.thumb.startsWith("data:image/") ? r.thumb : "" }));
+  } catch (error) {
+    $("backup-status").textContent = t("importBad");
+    return;
+  }
+  const mode = document.querySelector('input[name="import-mode"]:checked').value;
+  if (mode === "replace") {
+    const result = store(incoming);
+    $("backup-status").textContent = result === false ? t("storageFull")
+      : t("importReplaced").replace("{added}", incoming.length);
+  } else {
+    const existing = load();
+    let added = 0, skipped = 0;
+    for (const record of incoming) {
+      if (findDuplicates(existing, record).length) { skipped++; }
+      else { existing.push(record); added++; }
+    }
+    const result = store(existing);
+    $("backup-status").textContent = result === false ? t("storageFull")
+      : t("importDone").replace("{added}", added).replace("{skipped}", skipped);
+  }
+  render();
+});
+
+/* ---- PWA install + offline ---- */
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  installPrompt = event;
+  $("install").hidden = false;
+});
+$("install").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  $("install").hidden = true;
+});
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+applyLang();
 </script>
 </body>
 </html>
