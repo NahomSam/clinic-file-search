@@ -89,6 +89,20 @@ Then visit `http://localhost:8000`.
 
 Use sample forms with invented names while testing.
 
+## Sample data (100 invented patients)
+
+- In the app: **Try with sample data → Load 100 sample patients**, then
+  search. Sample records are flagged SAMPLE and **Clear sample data**
+  removes only them, never real records.
+- Or import `sample-patients.json` via Backup/restore.
+- The list is deliberately messy, like real record keeping: missing card
+  numbers and locations, duplicate names (different people), an exact
+  duplicate, spelling/transliteration variants, Amharic-only and Latin-only
+  names, inconsistent card formats, and OCR-like typos — to exercise fuzzy
+  search and the duplicate warning.
+- `sample-form.html` has printable invented file covers (clean, small-text,
+  and tilted/messy) to photograph for OCR testing.
+
 ## Roadmap
 
 - Test OCR on handwriting and real (blank/sample) clinic forms.

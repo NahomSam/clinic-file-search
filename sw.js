@@ -4,8 +4,8 @@
    after first successful load, but OCR language data may still need a
    connection the first time. Records themselves live in localStorage and
    are never cached or uploaded by this worker. */
-const CACHE = "clinic-file-search-v3";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
+const CACHE = "clinic-file-search-v4";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg", "sample-patients.json", "sample-form.html"];
 
 self.addEventListener("install", event => {
   event.waitUntil(

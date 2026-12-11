@@ -77,6 +77,14 @@
   </section>
 
   <section>
+    <h2 data-i18n="demoTitle">Try with sample data</h2>
+    <button id="demo-load" class="secondary" type="button" data-i18n="demoLoad">Load 100 sample patients</button>
+    <button id="demo-clear" class="secondary" type="button" data-i18n="demoClear">Clear sample data</button>
+    <p><a href="sample-form.html" data-i18n="sampleFormLink">Printable sample file-cover forms</a></p>
+    <p id="demo-status" class="muted"></p>
+  </section>
+
+  <section>
     <h2 data-i18n="backupTitle">Backup and restore</h2>
     <p class="warn" data-i18n="backupWarn">Warning: an exported backup file contains the patient file index (names, card numbers, locations, photos). Store it safely, like a patient register. Do not send it to people who should not see it.</p>
     <button id="export-json" class="secondary" type="button" data-i18n="exportJson">Export backup (JSON)</button>
@@ -313,6 +321,7 @@ const STRINGS = {
     importBad: "That file is not a valid backup.",
     importDone: "Import finished: {added} added, {skipped} skipped as duplicates.",
     importReplaced: "Import finished: records replaced with {added} from the backup.",
+    demoTitle: "Try with sample data", demoLoad: "Load 100 sample patients", demoClear: "Clear sample data", demoBadge: "SAMPLE", demoLoaded: "Sample patients loaded. Search a name to try it.", demoCleared: "Sample data removed.", demoFail: "Could not load sample data. Check your connection.", sampleFormLink: "Printable sample file-cover forms",
     storageFull: "Device storage is full. Export a backup, then remove some records or photos.",
   },
   am: {
@@ -359,6 +368,7 @@ const STRINGS = {
     importBad: "ያ ፋይል ትክክለኛ ምትኬ አይደለም።",
     importDone: "ማስገባቱ ተጠናቋል፦ {added} ተጨምረዋል፣ {skipped} እንደ ድግግሞሽ ተዝለዋል።",
     importReplaced: "ማስገባቱ ተጠናቋል፦ መዝገቦች ከምትኬው በ{added} ተተክተዋል።",
+    demoTitle: "በናሙና መረጃ ሞክር", demoLoad: "100 የናሙና ታካሚዎችን ጫን", demoClear: "የናሙና መረጃውን አጽዳ", demoBadge: "ናሙና", demoLoaded: "የናሙና ታካሚዎች ተጭነዋል። ለመሞከር ስም ይፈልጉ።", demoCleared: "የናሙና መረጃ ተወግዷል።", demoFail: "የናሙና መረጃ መጫን አልተቻለም። ግንኙነትዎን ይፈትሹ።", sampleFormLink: "የሚታተሙ የናሙና ፋይል ሽፋን ቅጾች",
     storageFull: "የመሣሪያ ማከማቻ ሞልቷል። ምትኬ አውጥተው፣ አንዳንድ መዝገቦችን ወይም ፎቶዎችን ያስወግዱ።",
   },
 };
@@ -571,7 +581,8 @@ function render() {
     const div = document.createElement("div");
     div.className = "record";
     const title = document.createElement("strong");
-    title.innerHTML = highlight(record.name, query);
+    title.innerHTML = highlight(record.name, query) +
+      (record.demo ? ' <span class="card">[' + escapeHtml(t("demoBadge")) + "]</span>" : "");
     const loc = document.createElement("div");
     loc.className = "loc";
     loc.innerHTML = highlight(record.location, query);
@@ -648,6 +659,7 @@ $("import-btn").addEventListener("click", async () => {
       .map(r => ({ id: r.id || Date.now() + Math.random(), name: String(r.name),
         card: String(r.card || ""), location: String(r.location),
         text: String(r.text || ""), notes: String(r.notes || ""),
+        demo: r.demo === true,
         thumb: typeof r.thumb === "string" && r.thumb.startsWith("data:image/") ? r.thumb : "" }));
   } catch (error) {
     $("backup-status").textContent = t("importBad");
@@ -669,6 +681,24 @@ $("import-btn").addEventListener("click", async () => {
     $("backup-status").textContent = result === false ? t("storageFull")
       : t("importDone").replace("{added}", added).replace("{skipped}", skipped);
   }
+  render();
+});
+
+/* ---- Sample/demo data ---- */
+$("demo-load").addEventListener("click", async () => {
+  try {
+    const data = await (await fetch("sample-patients.json")).json();
+    const existing = load().filter(r => !r.demo);
+    const result = store([...data.records, ...existing]);
+    $("demo-status").textContent = result === false ? t("storageFull") : t("demoLoaded");
+  } catch (error) {
+    $("demo-status").textContent = t("demoFail");
+  }
+  render();
+});
+$("demo-clear").addEventListener("click", () => {
+  store(load().filter(r => !r.demo));
+  $("demo-status").textContent = t("demoCleared");
   render();
 });
 

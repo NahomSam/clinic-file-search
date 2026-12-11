@@ -1,0 +1,1008 @@
+{
+  "app": "clinic-file-search",
+  "version": 1,
+  "sampleData": true,
+  "warning": "SAMPLE / DEMO DATA: 100 invented patients for testing only. No real people. Deliberately messy like real record keeping: missing cards/locations, duplicate names, spelling variants, OCR typos, inconsistent formats.",
+  "records": [
+    {
+      "id": 900001,
+      "demo": true,
+      "name": "Bereket Tadesse",
+      "card": "SAMPLE-1001",
+      "location": "Shelf D, Box 6",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Bereket Tadesse\nበረከት ታደሰ\nCard No: SAMPLE-1001",
+      "thumb": ""
+    },
+    {
+      "id": 900002,
+      "demo": true,
+      "name": "Kebede Haile (ከበደ ኃይለ)",
+      "card": "SAMPLE-1002",
+      "location": "Shelf A, Box 3",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Kebede Haile\nከበደ ኃይለ\nCard No: SAMPLE-1002",
+      "thumb": ""
+    },
+    {
+      "id": 900003,
+      "demo": true,
+      "name": "Meseret Bekele (መሰረት በቀለ)",
+      "card": "SAMPLE-1003",
+      "location": "Shelf B, Box 1",
+      "notes": "",
+      "text": "Sample Clinic\nName: Meseret Bekele\nመሰረት በቀለ\nCard No: SAMPLE-1003",
+      "thumb": ""
+    },
+    {
+      "id": 900004,
+      "demo": true,
+      "name": "Tigist Gebre (ትግስት ገብሬ)",
+      "card": "SAMPLE-1004",
+      "location": "Shelf D, Box 1",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Tigist Gebre\nትግስት ገብሬ\nCard No: SAMPLE-1004",
+      "thumb": ""
+    },
+    {
+      "id": 900005,
+      "demo": true,
+      "name": "Selam Haile (ሰላም ኃይለ)",
+      "card": "SAMPLE 1005",
+      "location": "Shelf D, Box 1",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Selam Haile\nሰላም ኃይለ\nCard No: SAMPLE 1005",
+      "thumb": ""
+    },
+    {
+      "id": 900006,
+      "demo": true,
+      "name": "Meseret Haile (መሰረት ኃይለ)",
+      "card": "SAMPLE-1006",
+      "location": "Shelf B, Box 6",
+      "notes": "",
+      "text": "Sample Clinic\nName: Meseret Haile\nመሰረት ኃይለ\nCard No: SAMPLE-1006",
+      "thumb": ""
+    },
+    {
+      "id": 900007,
+      "demo": true,
+      "name": "Mohammed Araya (መሐመድ አርአያ)",
+      "card": "1007",
+      "location": "Shelf A, Box 5",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Mohammed Araya\nመሐመድ አርአያ\nCard No: 1007",
+      "thumb": ""
+    },
+    {
+      "id": 900008,
+      "demo": true,
+      "name": "Meseret Gebre (መሰረት ገብሬ)",
+      "card": "SAMPLE-1008",
+      "location": "Shelf A, Box 2",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Meseret Gebre\nመሰረት ገብሬ\nCard No: SAMPLE-1008",
+      "thumb": ""
+    },
+    {
+      "id": 900009,
+      "demo": true,
+      "name": "Kebede Teshome (ከበደ ተሾመ)",
+      "card": "",
+      "location": "Shelf B, Box 3",
+      "notes": "",
+      "text": "Sample Clinic\nName: Kebede Teshome\nከበደ ተሾመ",
+      "thumb": ""
+    },
+    {
+      "id": 900010,
+      "demo": true,
+      "name": "አልማዝ ታደሰ",
+      "card": "SAMPLE 1010",
+      "location": "Shelf A, Box 5",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Almaz Tadesse\nአልማዝ ታደሰ\nCard No: SAMPLE 1010",
+      "thumb": ""
+    },
+    {
+      "id": 900011,
+      "demo": true,
+      "name": "Rahel Teshome",
+      "card": "001011",
+      "location": "Shelf B, Box 1",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Rahel Teshome\nራሄል ተሾመ\nCard No: 001011",
+      "thumb": ""
+    },
+    {
+      "id": 900012,
+      "demo": true,
+      "name": "Meseret Araya (መሰረት አርአያ)",
+      "card": "SAMPLE-1012",
+      "location": "Shelf B, Box 3",
+      "notes": "",
+      "text": "Sample Clinic\nName: Meseret Araya\nመሰረት አርአያ\nCard No: SAMPLE-1012",
+      "thumb": ""
+    },
+    {
+      "id": 900013,
+      "demo": true,
+      "name": "Meron Teshome (ሜሮን ተሾመ)",
+      "card": "SAMPLE-1013",
+      "location": "Shelf ?, Box 5",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Meron Teshome\nሜሮን ተሾመ\nCard No: SAMPLE-1013",
+      "thumb": ""
+    },
+    {
+      "id": 900014,
+      "demo": true,
+      "name": "Kebede Araya (ከበደ አርአያ)",
+      "card": "1014",
+      "location": "Shelf B, Box 4",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Kebede Araya\nከበደ አርአያ\nCard No: 1014",
+      "thumb": ""
+    },
+    {
+      "id": 900015,
+      "demo": true,
+      "name": "Fatuma Teshome (ፋጡማ ተሾመ)",
+      "card": "SAMPLE 1015",
+      "location": "Shelf D, Box 3",
+      "notes": "",
+      "text": "Sample Clinic\nName: Fatuma Teshome\nፋጡማ ተሾመ\nCard No: SAMPLE 1015",
+      "thumb": ""
+    },
+    {
+      "id": 900016,
+      "demo": true,
+      "name": "Girma Araya (ግርማ አርአያ)",
+      "card": "SAMPLE-1016",
+      "location": "Shelf D, Box 3",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Girma Araya\nግርማ አርአያ\nCard No: SAMPLE-1016",
+      "thumb": ""
+    },
+    {
+      "id": 900017,
+      "demo": true,
+      "name": "Rahel Wolde (ራሄል ወልደ)",
+      "card": "SAMPLE-1017",
+      "location": "Box 6 or 7",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Rahel Wolde\nራሄል ወልደ\nCard No: SAMPLE-1017",
+      "thumb": ""
+    },
+    {
+      "id": 900018,
+      "demo": true,
+      "name": "Eyerusalem Wolde (ኢየሩሳሌም ወልደ)",
+      "card": "",
+      "location": "Shelf A, Box 5",
+      "notes": "",
+      "text": "Sample Clinic\nName: Eyerusalem Wolde\nኢየሩሳሌም ወልደ",
+      "thumb": ""
+    },
+    {
+      "id": 900019,
+      "demo": true,
+      "name": "Rahel Teshome (ራሄል ተሾመ)",
+      "card": "SAMPLE-1019",
+      "location": "shelf d",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Rahel Teshome\nራሄል ተሾመ\nCard No: SAMPLE-1019",
+      "thumb": ""
+    },
+    {
+      "id": 900020,
+      "demo": true,
+      "name": "ደረጀ መኮንን",
+      "card": "SAMPLE 1020",
+      "location": "Shelf C, Box 5",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Dereje Mekonnen\nደረጀ መኮንን\nCard No: SAMPLE 1020",
+      "thumb": ""
+    },
+    {
+      "id": 900021,
+      "demo": true,
+      "name": "Tigist Haile",
+      "card": "1021",
+      "location": "Shelf D, Box 2",
+      "notes": "",
+      "text": "Sample Clinic\nName: Tigist Haile\nትግስት ኃይለ\nCard No: 1021",
+      "thumb": ""
+    },
+    {
+      "id": 900022,
+      "demo": true,
+      "name": "Eyerusalem Demeke (ኢየሩሳሌም ደመቀ)",
+      "card": "001022",
+      "location": "Shelf B, Box 4",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Eyerusalem Demeke\nኢየሩሳሌም ደመቀ\nCard No: 001022",
+      "thumb": ""
+    },
+    {
+      "id": 900023,
+      "demo": true,
+      "name": "Almaz Bekele (አልማዝ በቀለ)",
+      "card": "SAMPLE-1023",
+      "location": "",
+      "notes": "SAMPLE. Old file, last seen 2019. SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Almaz Bekele\nአልማዝ በቀለ\nCard No: SAMPLE-1023",
+      "thumb": ""
+    },
+    {
+      "id": 900024,
+      "demo": true,
+      "name": "Meseret Demeke (መሰረት ደመቀ)",
+      "card": "SAMPLE-1024",
+      "location": "Shelf C, Box 6",
+      "notes": "",
+      "text": "Sample Clinic\nName: Meseret Demeke\nመሰረት ደመቀ\nCard No: SAMPLE-1024",
+      "thumb": ""
+    },
+    {
+      "id": 900025,
+      "demo": true,
+      "name": "Mulu Araya (ሙሉ አርአያ)",
+      "card": "SAMPLE 1025",
+      "location": "Shelf D, Box 5",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Mulu Araya\nሙሉ አርአያ\nCard No: SAMPLE 1025",
+      "thumb": ""
+    },
+    {
+      "id": 900026,
+      "demo": true,
+      "name": "Girma Haile (ግርማ ኃይለ)",
+      "card": "SAMPLE-1026",
+      "location": "Shelf ?, Box 3",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Girma Haile\nግርማ ኃይለ\nCard No: SAMPLE-1026",
+      "thumb": ""
+    },
+    {
+      "id": 900027,
+      "demo": true,
+      "name": "Worknesh Haile (ወርቅነሽ ኃይለ)",
+      "card": "",
+      "location": "Shelf A, Box 6",
+      "notes": "",
+      "text": "Sample Clinic\nName: Worknesh Haile\nወርቅነሽ ኃይለ",
+      "thumb": ""
+    },
+    {
+      "id": 900028,
+      "demo": true,
+      "name": "Chaltu Assefa (ጫልቱ አሰፋ)",
+      "card": "1028",
+      "location": "Shelf D, Box 3",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Chaltu Assefa\nጫልቱ አሰፋ\nCard No: 1028",
+      "thumb": ""
+    },
+    {
+      "id": 900029,
+      "demo": true,
+      "name": "Chaltu Gebre (ጫልቱ ገብሬ)",
+      "card": "SAMPLE-1029",
+      "location": "Shelf C, Box 1",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Chaltu Gebre\nጫልቱ ገብሬ\nCard No: SAMPLE-1029",
+      "thumb": ""
+    },
+    {
+      "id": 900030,
+      "demo": true,
+      "name": "ግርማ ደመቀ",
+      "card": "SAMPLE 1030",
+      "location": "Shelf B, Box 5",
+      "notes": "",
+      "text": "Sample Clinic\nName: Girma Demeke\nግርማ ደመቀ\nCard No: SAMPLE 1030",
+      "thumb": ""
+    },
+    {
+      "id": 900031,
+      "demo": true,
+      "name": "Meron Mekonnen",
+      "card": "SAMPLE-1031",
+      "location": "Shelf A, Box 2",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Meron Mekonnen\nሜሮን መኮንን\nCard No: SAMPLE-1031",
+      "thumb": ""
+    },
+    {
+      "id": 900032,
+      "demo": true,
+      "name": "Eyerusalem Assefa (ኢየሩሳሌም አሰፋ)",
+      "card": "SAMPLE-1032",
+      "location": "Shelf B, Box 6",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Eyerusalem Assefa\nኢየሩሳሌም አሰፋ\nCard No: SAMPLE-1032",
+      "thumb": ""
+    },
+    {
+      "id": 900033,
+      "demo": true,
+      "name": "Selam Gebre (ሰላም ገብሬ)",
+      "card": "001033",
+      "location": "Shelf D, Box 4",
+      "notes": "",
+      "text": "Sample Clinic\nName: Selam Gebre\nሰላም ገብሬ\nCard No: 001033",
+      "thumb": ""
+    },
+    {
+      "id": 900034,
+      "demo": true,
+      "name": "Tigist Tadesse (ትግስት ታደሰ)",
+      "card": "SAMPLE-1034",
+      "location": "Box 4 or 5",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Tigist Tadesse\nትግስት ታደሰ\nCard No: SAMPLE-1034",
+      "thumb": ""
+    },
+    {
+      "id": 900035,
+      "demo": true,
+      "name": "Lidya Assefa (ሊድያ አሰፋ)",
+      "card": "1035",
+      "location": "Shelf B, Box 4",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Lidya Assefa\nሊድያ አሰፋ\nCard No: 1035",
+      "thumb": ""
+    },
+    {
+      "id": 900036,
+      "demo": true,
+      "name": "Lidya Assefa (ሊድያ አሰፋ)",
+      "card": "",
+      "location": "Shelf D, Box 3",
+      "notes": "",
+      "text": "Sample Clinic\nName: Lidya Assefa\nሊድያ አሰፋ",
+      "thumb": ""
+    },
+    {
+      "id": 900037,
+      "demo": true,
+      "name": "Fatuma Gebre (ፋጡማ ገብሬ)",
+      "card": "SAMPLE-1037",
+      "location": "Shelf B, Box 2",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Fatuma Gebre\nፋጡማ ገብሬ\nCard No: SAMPLE-1037",
+      "thumb": ""
+    },
+    {
+      "id": 900038,
+      "demo": true,
+      "name": "Tigist Tadesse (ትግስት ታደሰ)",
+      "card": "SAMPLE-1038",
+      "location": "shelf b",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Tigist Tadesse\nትግስት ታደሰ\nCard No: SAMPLE-1038",
+      "thumb": ""
+    },
+    {
+      "id": 900039,
+      "demo": true,
+      "name": "Fatuma Wolde (ፋጡማ ወልደ)",
+      "card": "SAMPLE-1039",
+      "location": "Shelf ?, Box 4",
+      "notes": "",
+      "text": "Sample Clinic\nName: Fatuma Wolde\nፋጡማ ወልደ\nCard No: SAMPLE-1039",
+      "thumb": ""
+    },
+    {
+      "id": 900040,
+      "demo": true,
+      "name": "መሰረት ታደሰ",
+      "card": "SAMPLE 1040",
+      "location": "Shelf C, Box 3",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Meseret Tadesse\nመሰረት ታደሰ\nCard No: SAMPLE 1040",
+      "thumb": ""
+    },
+    {
+      "id": 900041,
+      "demo": true,
+      "name": "Abebe Tadesse",
+      "card": "SAMPLE-1041",
+      "location": "Shelf D, Box 5",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Abebe Tadesse\nአበበ ታደሰ\nCard No: SAMPLE-1041",
+      "thumb": ""
+    },
+    {
+      "id": 900042,
+      "demo": true,
+      "name": "Mulu Araya (ሙሉ አርአያ)",
+      "card": "1042",
+      "location": "Shelf C, Box 2",
+      "notes": "",
+      "text": "Sample Clinic\nName: Mulu Araya\nሙሉ አርአያ\nCard No: 1042",
+      "thumb": ""
+    },
+    {
+      "id": 900043,
+      "demo": true,
+      "name": "Chaltu Teshome (ጫልቱ ተሾመ)",
+      "card": "SAMPLE-1043",
+      "location": "Shelf A, Box 4",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Chaltu Teshome\nጫልቱ ተሾመ\nCard No: SAMPLE-1043",
+      "thumb": ""
+    },
+    {
+      "id": 900044,
+      "demo": true,
+      "name": "Eyerusalem Teshome (ኢየሩሳሌም ተሾመ)",
+      "card": "001044",
+      "location": "Shelf D, Box 4",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Eyerusalem Teshome\nኢየሩሳሌም ተሾመ\nCard No: 001044",
+      "thumb": ""
+    },
+    {
+      "id": 900045,
+      "demo": true,
+      "name": "Tesfaye Gebre (ተስፋዬ ገብሬ)",
+      "card": "",
+      "location": "Shelf A, Box 4",
+      "notes": "",
+      "text": "Sample Clinic\nName: Tesfaye Gebre\nተስፋዬ ገብሬ",
+      "thumb": ""
+    },
+    {
+      "id": 900046,
+      "demo": true,
+      "name": "Mohammed Gebre (መሐመድ ገብሬ)",
+      "card": "SAMPLE-1046",
+      "location": "Shelf A, Box 2",
+      "notes": "SAMPLE. Old file, last seen 2019. SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Mohammed Gebre\nመሐመድ ገብሬ\nCard No: SAMPLE-1046",
+      "thumb": ""
+    },
+    {
+      "id": 900047,
+      "demo": true,
+      "name": "Tigist Wolde (ትግስት ወልደ)",
+      "card": "SAMPLE-1047",
+      "location": "Shelf D, Box 2",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Tigist Wolde\nትግስት ወልደ\nCard No: SAMPLE-1047",
+      "thumb": ""
+    },
+    {
+      "id": 900048,
+      "demo": true,
+      "name": "Meron Demeke (ሜሮን ደመቀ)",
+      "card": "SAMPLE-1048",
+      "location": "Shelf A, Box 1",
+      "notes": "",
+      "text": "Sample Clinic\nName: Meron Demeke\nሜሮን ደመቀ\nCard No: SAMPLE-1048",
+      "thumb": ""
+    },
+    {
+      "id": 900049,
+      "demo": true,
+      "name": "Abebe Araya (አበበ አርአያ)",
+      "card": "1049",
+      "location": "Shelf B, Box 5",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Abebe Araya\nአበበ አርአያ\nCard No: 1049",
+      "thumb": ""
+    },
+    {
+      "id": 900050,
+      "demo": true,
+      "name": "ሜሮን ደመቀ",
+      "card": "SAMPLE 1050",
+      "location": "Shelf A, Box 1",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Meron Demeke\nሜሮን ደመቀ\nCard No: SAMPLE 1050",
+      "thumb": ""
+    },
+    {
+      "id": 900051,
+      "demo": true,
+      "name": "Dawit Araya",
+      "card": "SAMPLE-1051",
+      "location": "Box 2 or 3",
+      "notes": "",
+      "text": "Sample Clinic\nName: Dawit Araya\nዳዊት አርአያ\nCard No: SAMPLE-1051",
+      "thumb": ""
+    },
+    {
+      "id": 900052,
+      "demo": true,
+      "name": "Mohammed Assefa (መሐመድ አሰፋ)",
+      "card": "SAMPLE-1052",
+      "location": "Shelf ?, Box 5",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Mohammed Assefa\nመሐመድ አሰፋ\nCard No: SAMPLE-1052",
+      "thumb": ""
+    },
+    {
+      "id": 900053,
+      "demo": true,
+      "name": "Mulu Mekonnen (ሙሉ መኮንን)",
+      "card": "SAMPLE-1053",
+      "location": "Shelf A, Box 1",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Mulu Mekonnen\nሙሉ መኮንን\nCard No: SAMPLE-1053",
+      "thumb": ""
+    },
+    {
+      "id": 900054,
+      "demo": true,
+      "name": "Worknesh Mekonnen (ወርቅነሽ መኮንን)",
+      "card": "",
+      "location": "Shelf D, Box 4",
+      "notes": "",
+      "text": "Sample Clinic\nName: Worknesh Mekonnen\nወርቅነሽ መኮንን",
+      "thumb": ""
+    },
+    {
+      "id": 900055,
+      "demo": true,
+      "name": "Rahel Haile (ራሄል ኃይለ)",
+      "card": "SAMPLE 1055",
+      "location": "Shelf B, Box 1",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Rahel Haile\nራሄል ኃይለ\nCard No: SAMPLE 1055",
+      "thumb": ""
+    },
+    {
+      "id": 900056,
+      "demo": true,
+      "name": "Dereje Demeke (ደረጀ ደመቀ)",
+      "card": "1056",
+      "location": "Shelf C, Box 4",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Dereje Demeke\nደረጀ ደመቀ\nCard No: 1056",
+      "thumb": ""
+    },
+    {
+      "id": 900057,
+      "demo": true,
+      "name": "Chaltu Tadesse (ጫልቱ ታደሰ)",
+      "card": "SAMPLE-1057",
+      "location": "shelf a",
+      "notes": "",
+      "text": "Sample Clinic\nName: Chaltu Tadesse\nጫልቱ ታደሰ\nCard No: SAMPLE-1057",
+      "thumb": ""
+    },
+    {
+      "id": 900058,
+      "demo": true,
+      "name": "Fikru Demeke (ፍቅሩ ደመቀ)",
+      "card": "SAMPLE-1058",
+      "location": "Shelf B, Box 6",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Fikru Demeke\nፍቅሩ ደመቀ\nCard No: SAMPLE-1058",
+      "thumb": ""
+    },
+    {
+      "id": 900059,
+      "demo": true,
+      "name": "Lidya Bekele (ሊድያ በቀለ)",
+      "card": "SAMPLE-1059",
+      "location": "Shelf C, Box 6",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Lidya Bekele\nሊድያ በቀለ\nCard No: SAMPLE-1059",
+      "thumb": ""
+    },
+    {
+      "id": 900060,
+      "demo": true,
+      "name": "ትግስት አሰፋ",
+      "card": "SAMPLE 1060",
+      "location": "Shelf C, Box 2",
+      "notes": "",
+      "text": "Sample Clinic\nName: Tigist Assefa\nትግስት አሰፋ\nCard No: SAMPLE 1060",
+      "thumb": ""
+    },
+    {
+      "id": 900061,
+      "demo": true,
+      "name": "Mulu Wolde",
+      "card": "SAMPLE-1061",
+      "location": "Shelf C, Box 6",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Mulu Wolde\nሙሉ ወልደ\nCard No: SAMPLE-1061",
+      "thumb": ""
+    },
+    {
+      "id": 900062,
+      "demo": true,
+      "name": "Selam Araya (ሰላም አርአያ)",
+      "card": "SAMPLE-1062",
+      "location": "Shelf B, Box 2",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Selam Araya\nሰላም አርአያ\nCard No: SAMPLE-1062",
+      "thumb": ""
+    },
+    {
+      "id": 900063,
+      "demo": true,
+      "name": "Tesfaye Wolde (ተስፋዬ ወልደ)",
+      "card": "",
+      "location": "Shelf B, Box 5",
+      "notes": "",
+      "text": "Sample Clinic\nName: Tesfaye Wolde\nተስፋዬ ወልደ",
+      "thumb": ""
+    },
+    {
+      "id": 900064,
+      "demo": true,
+      "name": "Worknesh Demeke (ወርቅነሽ ደመቀ)",
+      "card": "SAMPLE-1064",
+      "location": "Shelf A, Box 1",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Worknesh Demeke\nወርቅነሽ ደመቀ\nCard No: SAMPLE-1064",
+      "thumb": ""
+    },
+    {
+      "id": 900065,
+      "demo": true,
+      "name": "Yonas Mekonnen (ዮናስ መኮንን)",
+      "card": "SAMPLE 1065",
+      "location": "Shelf ?, Box 2",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Yonas Mekonnen\nዮናስ መኮንን\nCard No: SAMPLE 1065",
+      "thumb": ""
+    },
+    {
+      "id": 900066,
+      "demo": true,
+      "name": "Chaltu Araya (ጫልቱ አርአያ)",
+      "card": "001066",
+      "location": "Shelf C, Box 4",
+      "notes": "",
+      "text": "Sample Clinic\nName: Chaltu Araya\nጫልቱ አርአያ\nCard No: 001066",
+      "thumb": ""
+    },
+    {
+      "id": 900067,
+      "demo": true,
+      "name": "Dereje Demeke (ደረጀ ደመቀ)",
+      "card": "SAMPLE-1067",
+      "location": "",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Dereje Demeke\nደረጀ ደመቀ\nCard No: SAMPLE-1067",
+      "thumb": ""
+    },
+    {
+      "id": 900068,
+      "demo": true,
+      "name": "Selam Haile (ሰላም ኃይለ)",
+      "card": "SAMPLE-1068",
+      "location": "Box 4 or 5",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Selam Haile\nሰላም ኃይለ\nCard No: SAMPLE-1068",
+      "thumb": ""
+    },
+    {
+      "id": 900069,
+      "demo": true,
+      "name": "Dawit Demeke (ዳዊት ደመቀ)",
+      "card": "SAMPLE-1069",
+      "location": "Shelf B, Box 4",
+      "notes": "SAMPLE. Old file, last seen 2019. ",
+      "text": "Sample Clinic\nName: Dawit Demeke\nዳዊት ደመቀ\nCard No: SAMPLE-1069",
+      "thumb": ""
+    },
+    {
+      "id": 900070,
+      "demo": true,
+      "name": "አለሙ አርአያ",
+      "card": "1070",
+      "location": "Shelf A, Box 4",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Alemu Araya\nአለሙ አርአያ\nCard No: 1070",
+      "thumb": ""
+    },
+    {
+      "id": 900071,
+      "demo": true,
+      "name": "Mohammed Demeke",
+      "card": "SAMPLE-1071",
+      "location": "Shelf A, Box 6",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Mohammed Demeke\nመሐመድ ደመቀ\nCard No: SAMPLE-1071",
+      "thumb": ""
+    },
+    {
+      "id": 900072,
+      "demo": true,
+      "name": "Meron Gebre (ሜሮን ገብሬ)",
+      "card": "",
+      "location": "Shelf B, Box 4",
+      "notes": "",
+      "text": "Sample Clinic\nName: Meron Gebre\nሜሮን ገብሬ",
+      "thumb": ""
+    },
+    {
+      "id": 900073,
+      "demo": true,
+      "name": "Hanna Gebre (ሃና ገብሬ)",
+      "card": "SAMPLE-1073",
+      "location": "Shelf C, Box 1",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Hanna Gebre\nሃና ገብሬ\nCard No: SAMPLE-1073",
+      "thumb": ""
+    },
+    {
+      "id": 900074,
+      "demo": true,
+      "name": "Dereje Gebre (ደረጀ ገብሬ)",
+      "card": "SAMPLE-1074",
+      "location": "Shelf D, Box 4",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Dereje Gebre\nደረጀ ገብሬ\nCard No: SAMPLE-1074",
+      "thumb": ""
+    },
+    {
+      "id": 900075,
+      "demo": true,
+      "name": "Dereje Haile (ደረጀ ኃይለ)",
+      "card": "SAMPLE 1075",
+      "location": "Shelf B, Box 2",
+      "notes": "",
+      "text": "Sample Clinic\nName: Dereje Haile\nደረጀ ኃይለ\nCard No: SAMPLE 1075",
+      "thumb": ""
+    },
+    {
+      "id": 900076,
+      "demo": true,
+      "name": "Samuel Bekele (ሳሙኤል በቀለ)",
+      "card": "SAMPLE-1076",
+      "location": "shelf b",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Samuel Bekele\nሳሙኤል በቀለ\nCard No: SAMPLE-1076",
+      "thumb": ""
+    },
+    {
+      "id": 900077,
+      "demo": true,
+      "name": "Girma Tadesse (ግርማ ታደሰ)",
+      "card": "1077",
+      "location": "Shelf D, Box 6",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Girma Tadesse\nግርማ ታደሰ\nCard No: 1077",
+      "thumb": ""
+    },
+    {
+      "id": 900078,
+      "demo": true,
+      "name": "Mulu Tadesse (ሙሉ ታደሰ)",
+      "card": "SAMPLE-1078",
+      "location": "Shelf ?, Box 1",
+      "notes": "",
+      "text": "Sample Clinic\nName: Mulu Tadesse\nሙሉ ታደሰ\nCard No: SAMPLE-1078",
+      "thumb": ""
+    },
+    {
+      "id": 900079,
+      "demo": true,
+      "name": "Abebe Haile (አበበ ኃይለ)",
+      "card": "SAMPLE-1079",
+      "location": "Shelf B, Box 4",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Abebe Haile\nአበበ ኃይለ\nCard No: SAMPLE-1079",
+      "thumb": ""
+    },
+    {
+      "id": 900080,
+      "demo": true,
+      "name": "ዳዊት ወልደ",
+      "card": "SAMPLE 1080",
+      "location": "Shelf A, Box 3",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Dawit Wolde\nዳዊት ወልደ\nCard No: SAMPLE 1080",
+      "thumb": ""
+    },
+    {
+      "id": 900081,
+      "demo": true,
+      "name": "Dawit Assefa",
+      "card": "",
+      "location": "Shelf B, Box 5",
+      "notes": "",
+      "text": "Sample Clinic\nName: Dawit Assefa\nዳዊት አሰፋ",
+      "thumb": ""
+    },
+    {
+      "id": 900082,
+      "demo": true,
+      "name": "Bereket Assefa (በረከት አሰፋ)",
+      "card": "SAMPLE-1082",
+      "location": "Shelf D, Box 2",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Bereket Assefa\nበረከት አሰፋ\nCard No: SAMPLE-1082",
+      "thumb": ""
+    },
+    {
+      "id": 900083,
+      "demo": true,
+      "name": "Kebede Demeke (ከበደ ደመቀ)",
+      "card": "SAMPLE-1083",
+      "location": "Shelf D, Box 6",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Kebede Demeke\nከበደ ደመቀ\nCard No: SAMPLE-1083",
+      "thumb": ""
+    },
+    {
+      "id": 900084,
+      "demo": true,
+      "name": "Meseret Teshome (መሰረት ተሾመ)",
+      "card": "1084",
+      "location": "Shelf D, Box 5",
+      "notes": "",
+      "text": "Sample Clinic\nName: Meseret Teshome\nመሰረት ተሾመ\nCard No: 1084",
+      "thumb": ""
+    },
+    {
+      "id": 900085,
+      "demo": true,
+      "name": "Samuel Teshome (ሳሙኤል ተሾመ)",
+      "card": "SAMPLE 1085",
+      "location": "Box 5 or 6",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Samuel Teshome\nሳሙኤል ተሾመ\nCard No: SAMPLE 1085",
+      "thumb": ""
+    },
+    {
+      "id": 900086,
+      "demo": true,
+      "name": "Fikru Bekele (ፍቅሩ በቀለ)",
+      "card": "SAMPLE-1086",
+      "location": "Shelf D, Box 2",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Fikru Bekele\nፍቅሩ በቀለ\nCard No: SAMPLE-1086",
+      "thumb": ""
+    },
+    {
+      "id": 900087,
+      "demo": true,
+      "name": "Alemu Bekele (አለሙ በቀለ)",
+      "card": "SAMPLE-1087",
+      "location": "Shelf B, Box 2",
+      "notes": "",
+      "text": "Sample Clinic\nName: Alemu Bekele\nአለሙ በቀለ\nCard No: SAMPLE-1087",
+      "thumb": ""
+    },
+    {
+      "id": 900088,
+      "demo": true,
+      "name": "Samuel Mekonnen (ሳሙኤል መኮንን)",
+      "card": "001088",
+      "location": "Shelf A, Box 5",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Samuel Mekonnen\nሳሙኤል መኮንን\nCard No: 001088",
+      "thumb": ""
+    },
+    {
+      "id": 900089,
+      "demo": true,
+      "name": "Kebede Demeke (ከበደ ደመቀ)",
+      "card": "SAMPLE-1089",
+      "location": "Shelf D, Box 1",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Kebede Demeke\nከበደ ደመቀ\nCard No: SAMPLE-1089",
+      "thumb": ""
+    },
+    {
+      "id": 900090,
+      "demo": true,
+      "name": "ሊድያ በቀለ",
+      "card": "",
+      "location": "Shelf B, Box 2",
+      "notes": "",
+      "text": "Sample Clinic\nName: Lidya Bekele\nሊድያ በቀለ",
+      "thumb": ""
+    },
+    {
+      "id": 900091,
+      "demo": true,
+      "name": "Abebe Bekele (አበበ በቀለ)",
+      "card": "SAMPLE-1091",
+      "location": "Shelf A, Box 1",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Yonas Bekele\nዮናስ በቀለ\nCard No: 1091",
+      "thumb": ""
+    },
+    {
+      "id": 900092,
+      "demo": true,
+      "name": "Abebe Bekele (አበበ በቀለ)",
+      "card": "SAMPLE-1092",
+      "location": "Shelf C, Box 4",
+      "notes": "SAMPLE. Same name, different person.",
+      "text": "Sample Clinic\nName: Girma Teshome\nግርማ ተሾመ\nCard No: SAMPLE-1092",
+      "thumb": ""
+    },
+    {
+      "id": 900093,
+      "demo": true,
+      "name": "Mohamed Tesfay",
+      "card": "SAMPLE-1093",
+      "location": "Shelf B, Box 2",
+      "notes": "",
+      "text": "Sample Clinic\nName: Girma Demeke\nግርማ ደመቀ\nCard No: SAMPLE-1093",
+      "thumb": ""
+    },
+    {
+      "id": 900094,
+      "demo": true,
+      "name": "Mohammed Tesfaye (መሐመድ ተስፋዬ)",
+      "card": "",
+      "location": "Shelf B, Box 2",
+      "notes": "SAMPLE. Possible duplicate of Mohamed Tesfay — check.",
+      "text": "Sample Clinic\nName: Yonas Mekonnen\nዮናስ መኮንን\nCard No: SAMPLE-1094",
+      "thumb": ""
+    },
+    {
+      "id": 900095,
+      "demo": true,
+      "name": "Tigist Haile",
+      "card": "SAMPLE-1095",
+      "location": "Shelf D, Box 1",
+      "notes": "SAMPLE / DEMO — invented, not a real person.",
+      "text": "Sample Clinic\nName: Selam Teshome\nሰላም ተሾመ\nCard No: SAMPLE 1095",
+      "thumb": ""
+    },
+    {
+      "id": 900096,
+      "demo": true,
+      "name": "Tigist Haile",
+      "card": "SAMPLE-1095",
+      "location": "Shelf D, Box 1",
+      "notes": "SAMPLE. Exact duplicate entry (same card).",
+      "text": "Sample Clinic\nName: Dawit Mekonnen\nዳዊት መኮንን\nCard No: SAMPLE-1096",
+      "thumb": ""
+    },
+    {
+      "id": 900097,
+      "demo": true,
+      "name": "Sarnuel Tadesse",
+      "card": "SAMPLE-1097",
+      "location": "Shelf A, Box 5",
+      "notes": "SAMPLE. OCR-like typo: Sarnuel for Samuel.",
+      "text": "Sample Clinic\nName: Meron Gebre\nሜሮን ገብሬ\nCard No: SAMPLE-1097",
+      "thumb": ""
+    },
+    {
+      "id": 900098,
+      "demo": true,
+      "name": "Hanna Mek0nnen",
+      "card": "SAMPLE-1098",
+      "location": "Shelf ?",
+      "notes": "SAMPLE. OCR-like typo: 0 for o.",
+      "text": "Sample Clinic\nName: Tigist Wolde\nትግስት ወልደ\nCard No: 1098",
+      "thumb": ""
+    },
+    {
+      "id": 900099,
+      "demo": true,
+      "name": "ሠላም ወልደ",
+      "card": "",
+      "location": "",
+      "notes": "SAMPLE. Amharic-only, no card, location unknown.",
+      "text": "Sample Clinic\nName: Dawit Assefa\nዳዊት አሰፋ",
+      "thumb": ""
+    },
+    {
+      "id": 900100,
+      "demo": true,
+      "name": "Worknesh Gebre (ወርቅነሽ ገብሬ)",
+      "card": "001099",
+      "location": "Box 3 or 4",
+      "notes": "SAMPLE. Unclear location.",
+      "text": "Sample Clinic\nName: Chaltu Demeke\nጫልቱ ደመቀ\nCard No: SAMPLE 1100",
+      "thumb": ""
+    }
+  ]
+}
